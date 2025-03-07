@@ -1,0 +1,103 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruffino Express Legends - Auto Repair Card Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>Ruffino Express Legends</h1>
+            <h2>The Ultimate Auto Repair Card Game</h2>
+            <div id="player-stats">
+                <div id="reputation">Reputation: <span id="reputation-value">0</span></div>
+                <div id="money">Money: $<span id="money-value">1000</span></div>
+            </div>
+        </header>
+
+        <div id="game-board">
+            <div id="deck-area">
+                <div id="draw-deck" class="deck">
+                    <div class="card-back">
+                        <svg viewBox="0 0 250 350" width="100%" height="100%">
+                            <rect width="250" height="350" rx="15" fill="#2a4b8d" />
+                            <path d="M125 50 L200 175 L125 300 L50 175 Z" fill="#f8d568" stroke="#fff" stroke-width="5" />
+                            <text x="125" y="180" text-anchor="middle" fill="#fff" font-size="36" font-weight="bold">REL</text>
+                        </svg>
+                    </div>
+                </div>
+                <div id="challenge-deck" class="deck">
+                    <div class="card-back">
+                        <svg viewBox="0 0 250 350" width="100%" height="100%">
+                            <rect width="250" height="350" rx="15" fill="#8d2a3a" />
+                            <path d="M125 50 L200 175 L125 300 L50 175 Z" fill="#f8d568" stroke="#fff" stroke-width="5" />
+                            <text x="125" y="180" text-anchor="middle" fill="#fff" font-size="36" font-weight="bold">CHAL</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div id="challenge-area">
+                <h3>Current Challenge</h3>
+                <div id="active-challenge" class="card-placeholder"></div>
+            </div>
+
+            <div id="player-area">
+                <div id="hand" class="card-container"></div>
+                <div id="player-field" class="card-container"></div>
+            </div>
+        </div>
+
+        <div id="action-buttons">
+            <button id="draw-cards">Draw Cards</button>
+            <button id="draw-challenge">Draw Challenge</button>
+            <button id="attempt-challenge">Attempt Challenge</button>
+            <button id="reset-game">Reset Game</button>
+            <button id="shop-button">Shop</button>
+        </div>
+
+        <div id="message-area">
+            <p id="game-message">Welcome to Ruffino Express Legends! Draw cards to start your game.</p>
+        </div>
+    </div>
+
+    <div id="shop-modal" class="modal">
+        <div class="modal-content">
+            <h3>Shop</h3>
+            <div id="shop-inventory" class="card-container"></div>
+            <button id="close-shop">Close Shop</button>
+        </div>
+    </div>
+
+    <div id="card-detail-modal" class="modal">
+        <div class="modal-content">
+            <div id="card-detail-container"></div>
+            <div id="card-actions">
+                <button id="use-card" class="action-button">Use Card</button>
+                <button id="close-detail" class="action-button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-init-modal" class="modal show">
+        <div class="modal-content">
+            <h2>Ruffino Express Legends</h2>
+            <p>Build your auto repair empire, complete challenges, and become a legend!</p>
+            <button id="start-game">Start New Game</button>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "vue": "https://cdn.jsdelivr.net/npm/vue@3.2.47/dist/vue.esm-browser.js"
+        }
+    }
+    </script>
+    <script src="gameData.js"></script>
+    <script src="cardGenerator.js"></script>
+    <script src="gameLogic.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
